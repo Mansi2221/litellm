@@ -63,7 +63,7 @@ async def avideo_generation(
     seconds: str | None = None,
     size: str | None = None,
     user: str | None = None,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -193,7 +193,7 @@ def video_generation(
     seconds: str | None = None,
     size: str | None = None,
     user: str | None = None,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -364,7 +364,7 @@ def video_content(
         local_vars.update(kwargs)
         # For video content download, we don't need complex optional parameter handling
         # Just pass the basic parameters that are relevant for content download
-        video_content_request_params: Final[dict] = {
+        video_content_request_params: Final[dict[str, object]] = {
             "video_id": video_id,
         }
 
@@ -481,7 +481,7 @@ async def avideo_content(
 async def avideo_remix(
     video_id: str,
     prompt: str,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -584,7 +584,7 @@ def video_remix(
 def video_remix(
     video_id: str,
     prompt: str,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -634,7 +634,7 @@ def video_remix(
 
         local_vars.update(kwargs)
         # For video remix, we need the video_id and prompt
-        video_remix_request_params: Final[dict] = {
+        video_remix_request_params: Final[dict[str, object]] = {
             "video_id": video_id,
             "prompt": prompt,
         }
@@ -687,7 +687,7 @@ async def avideo_list(
     limit: int | None = None,
     order: str | None = None,
     api_key: str | None = None,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -801,7 +801,7 @@ def video_list(
     after: str | None = None,
     limit: int | None = None,
     order: str | None = None,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -849,7 +849,7 @@ def video_list(
 
         local_vars.update(kwargs)
         # For video list, we need the query parameters
-        video_list_request_params: Final[dict] = {
+        video_list_request_params: Final[dict[str, object]] = {
             "after": after,
             "limit": limit,
             "order": order,
@@ -901,7 +901,7 @@ def video_list(
 @client
 async def avideo_status(
     video_id: str,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1000,7 +1000,7 @@ def video_status(
 @client
 def video_status(
     video_id: str,
-    timeout=600,  # default to 10 minutes
+    timeout: float = 600,  # default to 10 minutes
     custom_llm_provider: str | None = None,
     # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
     # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1072,7 +1072,7 @@ def video_status(
 
         local_vars.update(kwargs)
         # For video status, we need the video_id
-        video_status_request_params: Final[dict] = {
+        video_status_request_params: Final[dict[str, object]] = {
             "video_id": video_id,
         }
 
@@ -1120,7 +1120,7 @@ def video_status(
 async def avideo_create_character(
     name: str,
     video: FileTypes,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1175,7 +1175,7 @@ async def avideo_create_character(
 def video_create_character(
     name: str,
     video: FileTypes,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1214,7 +1214,7 @@ def video_create_character(
             raise _unsupported_video_call("video create character", custom_llm_provider)
 
         local_vars.update(kwargs)
-        request_params: Final[dict] = {"name": name}
+        request_params: Final[dict[str, object]] = {"name": name}
 
         litellm_logging_obj.update_environment_variables(
             model="",
@@ -1252,7 +1252,7 @@ def video_create_character(
 @client
 async def avideo_get_character(
     character_id: str,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1302,7 +1302,7 @@ async def avideo_get_character(
 @client
 def video_get_character(
     character_id: str,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1341,7 +1341,7 @@ def video_get_character(
             raise _unsupported_video_call("video get character", custom_llm_provider)
 
         local_vars.update(kwargs)
-        request_params: Final[dict] = {"character_id": character_id}
+        request_params: Final[dict[str, object]] = {"character_id": character_id}
 
         litellm_logging_obj.update_environment_variables(
             model="",
@@ -1379,7 +1379,7 @@ def video_get_character(
 async def avideo_edit(
     video_id: str,
     prompt: str,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1434,7 +1434,7 @@ async def avideo_edit(
 def video_edit(
     video_id: str,
     prompt: str,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1474,7 +1474,7 @@ def video_edit(
             raise _unsupported_video_call("video edit", custom_llm_provider)
 
         local_vars.update(kwargs)
-        request_params: Final[dict] = {"video_id": video_id, "prompt": prompt}
+        request_params: Final[dict[str, object]] = {"video_id": video_id, "prompt": prompt}
 
         litellm_logging_obj.update_environment_variables(
             model="",
@@ -1516,7 +1516,7 @@ async def avideo_extension(
     video_id: str,
     prompt: str,
     seconds: str,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1570,7 +1570,7 @@ def video_extension(
     video_id: str,
     prompt: str,
     seconds: str,
-    timeout=600,
+    timeout: float = 600,
     custom_llm_provider: str | None = None,
     extra_headers: dict[str, object] | None = None,
     extra_query: dict[str, object] | None = None,
@@ -1608,7 +1608,7 @@ def video_extension(
             raise _unsupported_video_call("video extension", custom_llm_provider)
 
         local_vars.update(kwargs)
-        request_params: Final[dict] = {
+        request_params: Final[dict[str, object]] = {
             "video_id": video_id,
             "prompt": prompt,
             "seconds": seconds,
