@@ -1841,7 +1841,7 @@ def _assembled_message_fields(processor: ChunkProcessor, chunks: Sequence) -> It
 
 
 def stream_chunk_builder(
-    chunks: list,
+    chunks: Sequence[object],
     messages: Sequence | None = None,
     start_time: object = None,
     end_time: object = None,
